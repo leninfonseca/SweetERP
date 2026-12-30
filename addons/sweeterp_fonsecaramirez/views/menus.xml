@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <menuitem id="menu_sweeterp" name="SweetERP" sequence="10" groups="base.group_user"/>
+    <menuitem id="menu_categoria" name="Categorías" parent="menu_sweeterp" action="action_categoria" sequence="10"/>
+    <menuitem id="menu_producto" name="Productos" parent="menu_sweeterp" action="action_producto" sequence="20"/>
+    <menuitem id="menu_ingrediente" name="Ingredientes" parent="menu_sweeterp" action="action_ingrediente" sequence="30"/>
+    <menuitem id="menu_pedido" name="Pedidos" parent="menu_sweeterp" action="action_pedido" sequence="40"/>
+    <menuitem id="menu_empleado" name="Empleados" parent="menu_sweeterp" action="action_empleado" sequence="50"/>
+</odoo>

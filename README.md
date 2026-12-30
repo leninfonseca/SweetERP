@@ -19,3 +19,9 @@ El módulo `sweeterp_fonsecaramirez` se especializa en heladería e incorpora la
 - Cada producto pertenece a una categoría y puede utilizar varios ingredientes.
 - Cada pedido identifica un producto principal y puede asignarse a un empleado.
 - El número de productos de cada categoría se calcula mediante `@api.depends`.
+
+## Funcionalidades
+
+Los cinco modelos disponen de vistas de lista y formulario. Los productos cuentan además con una vista Kanban. Los pedidos siguen los estados borrador, confirmado, preparado y entregado, con botones para avanzar al estado siguiente. Los permisos CRUD se limitan a los usuarios internos de Odoo.
+
+Los datos de demostración incluyen los productos, categorías e ingredientes indicados en el enunciado, un producto de heladería, un empleado ficticio y un pedido de ejemplo.

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="categoria_tartas" model="sweeterp.categoria">
+        <field name="nombre">Tartas</field>
+    </record>
+    <record id="categoria_cupcakes" model="sweeterp.categoria">
+        <field name="nombre">Cupcakes</field>
+    </record>
+    <record id="categoria_galletas" model="sweeterp.categoria">
+        <field name="nombre">Galletas</field>
+    </record>
+    <record id="categoria_helados" model="sweeterp.categoria">
+        <field name="nombre">Helados</field>
+        <field name="descripcion">Helados artesanales de la especialidad de SweetERP.</field>
+    </record>
+
+    <record id="ingrediente_harina" model="sweeterp.ingrediente">
+        <field name="nombre">Harina</field>
+        <field name="coste_kg">1.30</field>
+        <field name="alergenico" eval="True"/>
+    </record>
+    <record id="ingrediente_azucar" model="sweeterp.ingrediente">
+        <field name="nombre">Azúcar</field>
+        <field name="coste_kg">1.40</field>
+    </record>
+    <record id="ingrediente_chocolate" model="sweeterp.ingrediente">
+        <field name="nombre">Chocolate</field>
+        <field name="coste_kg">7.50</field>
+    </record>
+    <record id="ingrediente_mantequilla" model="sweeterp.ingrediente">
+        <field name="nombre">Mantequilla</field>
+        <field name="coste_kg">8.50</field>
+        <field name="alergenico" eval="True"/>
+    </record>
+    <record id="ingrediente_leche" model="sweeterp.ingrediente">
+        <field name="nombre">Leche</field>
+        <field name="coste_kg">1.20</field>
+        <field name="alergenico" eval="True"/>
+    </record>
+
+    <record id="producto_tarta" model="sweeterp.producto">
+        <field name="nombre">Tarta de Chocolate</field>
+        <field name="precio">24.50</field>
+        <field name="stock">6</field>
+        <field name="categoria_id" ref="categoria_tartas"/>
+        <field name="ingrediente_ids" eval="[(6, 0, [ref('ingrediente_harina'), ref('ingrediente_azucar'), ref('ingrediente_chocolate'), ref('ingrediente_mantequilla')])]"/>
+    </record>
+    <record id="producto_cupcake" model="sweeterp.producto">
+        <field name="nombre">Cupcake Oreo</field>
+        <field name="precio">3.20</field>
+        <field name="stock">18</field>
+        <field name="categoria_id" ref="categoria_cupcakes"/>
+        <field name="ingrediente_ids" eval="[(6, 0, [ref('ingrediente_harina'), ref('ingrediente_azucar'), ref('ingrediente_leche'), ref('ingrediente_chocolate')])]"/>
+    </record>
+    <record id="producto_galleta" model="sweeterp.producto">
+        <field name="nombre">Galleta Red Velvet</field>
+        <field name="precio">2.10</field>
+        <field name="stock">24</field>
+        <field name="categoria_id" ref="categoria_galletas"/>
+        <field name="ingrediente_ids" eval="[(6, 0, [ref('ingrediente_harina'), ref('ingrediente_azucar'), ref('ingrediente_mantequilla')])]"/>
+    </record>
+    <record id="producto_helado" model="sweeterp.producto">
+        <field name="nombre">Helado de Chocolate Artesanal</field>
+        <field name="precio">3.50</field>
+        <field name="stock">30</field>
+        <field name="categoria_id" ref="categoria_helados"/>
+        <field name="ingrediente_ids" eval="[(6, 0, [ref('ingrediente_leche'), ref('ingrediente_azucar'), ref('ingrediente_chocolate')])]"/>
+    </record>
+    <record id="empleado_demo" model="sweeterp.empleado">
+        <field name="nombre">Ana (demo)</field>
+        <field name="puesto">produccion</field>
+    </record>
+    <record id="pedido_demo" model="sweeterp.pedido">
+        <field name="referencia">PED-001</field>
+        <field name="producto_id" ref="producto_helado"/>
+        <field name="empleado_id" ref="empleado_demo"/>
+    </record>
+</odoo>
